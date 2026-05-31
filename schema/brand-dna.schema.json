@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://branddna.dev/schema/brand-dna.schema.json",
+  "title": "Brand DNA Report",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "brand",
+    "visualIdentity",
+    "interactionDesign",
+    "perceptionMetrics",
+    "brandVoice",
+    "contentStrategy",
+    "positioning",
+    "coherenceScore"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "brand": {
+      "type": "object",
+      "required": ["name", "domain", "sourceUrl"],
+      "properties": {
+        "name": { "type": "string" },
+        "domain": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "visualIdentity": { "type": "object" },
+    "interactionDesign": { "type": "object" },
+    "perceptionMetrics": { "type": "object" },
+    "brandVoice": { "type": "object" },
+    "contentStrategy": { "type": "object" },
+    "positioning": { "type": "object" },
+    "coherenceScore": {
+      "type": "object",
+      "required": ["overall"],
+      "properties": {
+        "overall": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-05-31T00:00:00+00:00",
+  "brand": {
+    "name": "Stripe",
+    "domain": "stripe.com",
+    "sourceUrl": "https://stripe.com",
+    "title": "Stripe",
+    "description": "Financial infrastructure for the internet."
+  },
+  "visualIdentity": {
+    "colors": {
+      "palette": ["#635BFF", "#00D4FF", "#0A2540", "#F6F9FC"],
+      "declaredPalette": ["#635BFF", "#00D4FF", "#0A2540", "#F6F9FC"],
+      "observedPalette": [],
+      "primary": "#635BFF",
+      "secondary": "#00D4FF",
+      "evidence": [{ "value": "#635BFF", "count": 1, "source": "seed", "confidence": "medium" }]
+    },
+    "typography": {
+      "families": ["Inter", "Arial"],
+      "heading": "Inter",
+      "body": "Inter"
+    },
+    "spacing": { "baseUnit": 4, "scale": [4, 8, 12, 16, 24, 32, 48, 64] },
+    "components": { "buttons": 6, "forms": 1, "inputs": 3, "navigationLinks": 36 },
+    "uiFrameworks": ["React"]
+  },
+  "interactionDesign": {
+    "motion": { "hasTransitions": true, "hasAnimations": true, "patterns": [{ "element": "button", "effect": "color-shift", "confidence": "medium" }] },
+    "states": { "hoverDetected": true, "focusDetected": true },
+    "persuasionPatterns": [{ "type": "social proof", "risk": "low", "confidence": "medium" }]
+  },
+  "perceptionMetrics": { "visualComplexity": 72, "textDensity": 55, "interactionDensity": 72, "source": "seed", "confidence": "low" },
+  "brandVoice": {
+    "tone": ["technical", "authoritative", "ambitious"],
+    "formality": "professional",
+    "persona": "trusted expert",
+    "keyThemes": ["scale", "trust", "speed"],
+    "sourceSnippets": ["Financial infrastructure for the internet", "Start now", "Contact sales"]
+  },
+  "contentStrategy": {
+    "primaryMessage": "Financial infrastructure for the internet",
+    "headings": ["Financial infrastructure for the internet"],
+    "ctaPatterns": [{ "text": "Start now", "role": "conversion" }, { "text": "Contact sales", "role": "sales" }],
+    "linkCount": 36,
+    "socialProofSignals": ["customer logos", "metrics", "case studies"],
+    "evidence": [{ "type": "heading", "text": "Financial infrastructure for the internet", "confidence": "high" }]
+  },
+  "positioning": {
+    "strategyType": "differentiation",
+    "targetAudience": "developers and internet businesses",
+    "valueProposition": "Financial infrastructure for the internet.",
+    "goldenCircle": {
+      "why": "Increase the GDP of the internet.",
+      "how": "Through developer-first payment infrastructure and APIs.",
+      "what": "Payments, billing, connect, tax, and financial infrastructure."
+    }
+  },
+  "coherenceScore": {
+    "visualVoiceAlignment": 94,
+    "positioningConsistency": 92,
+    "uxMessagingFit": 86,
+    "overall": 91,
+    "contradictions": []
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-05-31T00:00:00+00:00",
+  "brand": {
+    "name": "Linear",
+    "domain": "linear.app",
+    "sourceUrl": "https://linear.app",
+    "title": "Linear",
+    "description": "Purpose-built issue tracking for modern software teams."
+  },
+  "visualIdentity": {
+    "colors": {
+      "palette": ["#5E6AD2", "#08090A", "#F7F8F8"],
+      "declaredPalette": ["#5E6AD2", "#08090A", "#F7F8F8"],
+      "observedPalette": [],
+      "primary": "#5E6AD2",
+      "secondary": "#08090A",
+      "evidence": [{ "value": "#5E6AD2", "count": 1, "source": "seed", "confidence": "medium" }]
+    },
+    "typography": {
+      "families": ["Inter", "Arial"],
+      "heading": "Inter",
+      "body": "Inter"
+    },
+    "spacing": { "baseUnit": 4, "scale": [4, 8, 12, 16, 24, 32, 48, 64] },
+    "components": { "buttons": 4, "forms": 0, "inputs": 0, "navigationLinks": 18 },
+    "uiFrameworks": ["Next.js", "React"]
+  },
+  "interactionDesign": {
+    "motion": { "hasTransitions": true, "hasAnimations": true, "patterns": [{ "element": "card", "effect": "subtle lift", "confidence": "medium" }] },
+    "states": { "hoverDetected": true, "focusDetected": true },
+    "persuasionPatterns": [{ "type": "social proof", "risk": "low", "confidence": "medium" }]
+  },
+  "perceptionMetrics": { "visualComplexity": 64, "textDensity": 48, "interactionDensity": 36, "source": "seed", "confidence": "low" },
+  "brandVoice": {
+    "tone": ["technical", "ambitious", "approachable"],
+    "formality": "professional",
+    "persona": "growth partner",
+    "keyThemes": ["speed", "simplicity", "craft"],
+    "sourceSnippets": ["Linear is a purpose-built tool for planning and building products", "Start building"]
+  },
+  "contentStrategy": {
+    "primaryMessage": "Linear is a purpose-built tool for planning and building products",
+    "headings": ["Linear is a purpose-built tool for planning and building products"],
+    "ctaPatterns": [{ "text": "Start building", "role": "conversion" }, { "text": "Book a demo", "role": "sales" }],
+    "linkCount": 18,
+    "socialProofSignals": ["customer logos", "metrics"],
+    "evidence": [{ "type": "heading", "text": "Linear is a purpose-built tool for planning and building products", "confidence": "high" }]
+  },
+  "positioning": {
+    "strategyType": "focused differentiation",
+    "targetAudience": "software product teams",
+    "valueProposition": "Purpose-built issue tracking for modern software teams.",
+    "goldenCircle": {
+      "why": "Help software teams move with greater clarity and speed.",
+      "how": "Through opinionated workflows, fast interactions, and polished product craft.",
+      "what": "Issue tracking and product planning."
+    }
+  },
+  "coherenceScore": {
+    "visualVoiceAlignment": 92,
+    "positioningConsistency": 88,
+    "uxMessagingFit": 90,
+    "overall": 90,
+    "contradictions": []
+  }
+}
