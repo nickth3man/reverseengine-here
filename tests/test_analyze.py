@@ -1,4 +1,5 @@
 from branddna.analyze import analyze_source
+from branddna.models import AnalysisOptions, FetchResult
 from branddna.validate import validate_report
 
 
@@ -36,3 +37,27 @@ def test_instruction_density_and_rich_links() -> None:
     assert report["contentStrategy"]["linkProfile"]["total"] == 4
     assert any(link["text"] == "AI deployment playbook" for link in report["contentStrategy"]["links"])
     assert any(snippet["type"] == "heading" for snippet in report["contentStrategy"]["snippets"])
+
+
+def test_firecrawl_source_and_branding_are_merged(monkeypatch) -> None:
+    import branddna.analyze as analyze_module
+
+    def fake_fetch_source(source: str, timeout_seconds: int = 20, render_mode: str = "static") -> FetchResult:
+        return FetchResult(
+            html="<html><head><title>Acme</title></head><body><h1>Acme Cloud</h1></body></html>",
+            markdown="# Acme Cloud",
+            metadata={"title": "Acme", "description": "Example"},
+            links=["https://example.com/blog"],
+            branding={"colors": ["#ff0000"], "logo": {"url": "https://example.com/logo.svg"}},
+            adapter="firecrawl",
+        )
+
+    monkeypatch.setattr(analyze_module, "fetch_source", fake_fetch_source)
+
+    report = analyze_source("https://example.com", AnalysisOptions(render_mode="firecrawl"))
+
+    assert report["source"]["adapter"] == "firecrawl"
+    assert report["source"]["hasMarkdown"] is True
+    assert report["source"]["hasBranding"] is True
+    assert report["visualIdentity"]["colors"]["firecrawlPalette"] == ["#ff0000"]
+    assert report["visualIdentity"]["logo"]["url"] == "https://example.com/logo.svg"

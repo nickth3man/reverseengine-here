@@ -6,7 +6,8 @@
     "domain": "stripe.com",
     "sourceUrl": "https://stripe.com",
     "title": "Stripe",
-    "description": "Financial infrastructure for the internet."
+    "description": "Financial infrastructure for the internet.",
+    "legal": { "copyrightYear": 2026, "copyrightEvidence": "Copyright 2026", "copyrightConfidence": "seed" }
   },
   "visualIdentity": {
     "colors": {
@@ -31,7 +32,15 @@
     "states": { "hoverDetected": true, "focusDetected": true },
     "persuasionPatterns": [{ "type": "social proof", "risk": "low", "confidence": "medium" }]
   },
-  "perceptionMetrics": { "visualComplexity": 72, "textDensity": 55, "interactionDensity": 72, "source": "seed", "confidence": "low" },
+  "perceptionMetrics": {
+    "visualComplexity": 72,
+    "textDensity": 55,
+    "instructionDensity": 12,
+    "instructionSignals": { "imperativeSentences": 2, "numberedSteps": 0, "sourceSnippets": [] },
+    "interactionDensity": 72,
+    "source": "seed",
+    "confidence": "low"
+  },
   "brandVoice": {
     "tone": ["technical", "authoritative", "ambitious"],
     "formality": "professional",
@@ -44,7 +53,11 @@
     "headings": ["Financial infrastructure for the internet"],
     "ctaPatterns": [{ "text": "Start now", "role": "conversion" }, { "text": "Contact sales", "role": "sales" }],
     "linkCount": 36,
+    "linkProfile": { "total": 36, "content": 6, "contact": 2, "external": 4, "internal": 24 },
+    "links": [{ "href": "/newsroom", "text": "Newsroom", "type": "content", "context": "nav" }],
     "socialProofSignals": ["customer logos", "metrics", "case studies"],
+    "freshness": { "latestBlogPostPublishedDate": null, "latestBlogUrl": "/newsroom", "confidence": "none" },
+    "snippets": [{ "type": "heading", "text": "Financial infrastructure for the internet", "confidence": "high" }],
     "evidence": [{ "type": "heading", "text": "Financial infrastructure for the internet", "confidence": "high" }]
   },
   "positioning": {

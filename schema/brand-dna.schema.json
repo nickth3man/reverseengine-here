@@ -18,6 +18,16 @@
   "properties": {
     "schemaVersion": { "type": "string" },
     "generatedAt": { "type": "string" },
+    "source": {
+      "type": "object",
+      "properties": {
+        "adapter": { "type": "string" },
+        "metadata": { "type": "object" },
+        "links": { "type": "array" },
+        "hasMarkdown": { "type": "boolean" },
+        "hasBranding": { "type": "boolean" }
+      }
+    },
     "brand": {
       "type": "object",
       "required": ["name", "domain", "sourceUrl"],
@@ -26,14 +36,46 @@
         "domain": { "type": "string" },
         "sourceUrl": { "type": "string" },
         "title": { "type": "string" },
-        "description": { "type": "string" }
+        "description": { "type": "string" },
+        "legal": {
+          "type": "object",
+          "properties": {
+            "copyrightYear": { "type": ["integer", "null"] },
+            "copyrightEvidence": { "type": ["string", "null"] },
+            "copyrightConfidence": { "type": "string" }
+          }
+        }
       }
     },
     "visualIdentity": { "type": "object" },
     "interactionDesign": { "type": "object" },
-    "perceptionMetrics": { "type": "object" },
+    "perceptionMetrics": {
+      "type": "object",
+      "properties": {
+        "visualComplexity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "textDensity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "instructionDensity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "interactionDensity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "instructionSignals": { "type": "object" }
+      }
+    },
     "brandVoice": { "type": "object" },
-    "contentStrategy": { "type": "object" },
+    "contentStrategy": {
+      "type": "object",
+      "properties": {
+        "freshness": {
+          "type": "object",
+          "properties": {
+            "latestBlogPostPublishedDate": { "type": ["string", "null"] },
+            "latestBlogUrl": { "type": ["string", "null"] },
+            "confidence": { "type": "string" }
+          }
+        },
+        "linkProfile": { "type": "object" },
+        "links": { "type": "array" },
+        "snippets": { "type": "array" }
+      }
+    },
     "positioning": { "type": "object" },
     "coherenceScore": {
       "type": "object",

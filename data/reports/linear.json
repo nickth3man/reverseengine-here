@@ -6,7 +6,8 @@
     "domain": "linear.app",
     "sourceUrl": "https://linear.app",
     "title": "Linear",
-    "description": "Purpose-built issue tracking for modern software teams."
+    "description": "Purpose-built issue tracking for modern software teams.",
+    "legal": { "copyrightYear": 2026, "copyrightEvidence": "Copyright 2026", "copyrightConfidence": "seed" }
   },
   "visualIdentity": {
     "colors": {
@@ -31,7 +32,15 @@
     "states": { "hoverDetected": true, "focusDetected": true },
     "persuasionPatterns": [{ "type": "social proof", "risk": "low", "confidence": "medium" }]
   },
-  "perceptionMetrics": { "visualComplexity": 64, "textDensity": 48, "interactionDensity": 36, "source": "seed", "confidence": "low" },
+  "perceptionMetrics": {
+    "visualComplexity": 64,
+    "textDensity": 48,
+    "instructionDensity": 8,
+    "instructionSignals": { "imperativeSentences": 1, "numberedSteps": 0, "sourceSnippets": [] },
+    "interactionDensity": 36,
+    "source": "seed",
+    "confidence": "low"
+  },
   "brandVoice": {
     "tone": ["technical", "ambitious", "approachable"],
     "formality": "professional",
@@ -44,7 +53,11 @@
     "headings": ["Linear is a purpose-built tool for planning and building products"],
     "ctaPatterns": [{ "text": "Start building", "role": "conversion" }, { "text": "Book a demo", "role": "sales" }],
     "linkCount": 18,
+    "linkProfile": { "total": 18, "content": 3, "contact": 1, "external": 2, "internal": 12 },
+    "links": [{ "href": "/blog", "text": "Blog", "type": "content", "context": "nav" }],
     "socialProofSignals": ["customer logos", "metrics"],
+    "freshness": { "latestBlogPostPublishedDate": null, "latestBlogUrl": "/blog", "confidence": "none" },
+    "snippets": [{ "type": "heading", "text": "Linear is a purpose-built tool for planning and building products", "confidence": "high" }],
     "evidence": [{ "type": "heading", "text": "Linear is a purpose-built tool for planning and building products", "confidence": "high" }]
   },
   "positioning": {

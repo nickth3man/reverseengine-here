@@ -7,7 +7,7 @@ The project has two v1 surfaces:
 - `branddna` CLI: analyze a public URL and write a Brand DNA Report as JSON and Markdown.
 - `catalog` app: browse seed reports and compare extracted brand patterns.
 
-The first implementation is intentionally small and fully open-source. It provides a deterministic baseline analyzer that works without API keys, plus integration seams for Firecrawl, dembrandt, and AI-based brand strategy analysis.
+The implementation is fully open-source and works without API keys. It provides a deterministic baseline analyzer, optional Playwright rendering, optional local NLP enrichment, and integration seams for dembrandt-derived design extraction.
 
 ## Why This Exists
 
@@ -43,8 +43,26 @@ npm run dev
 ```bash
 branddna analyze https://example.com
 branddna analyze https://example.com --output report.json --markdown report.md
+branddna analyze https://example.com --render-mode auto --local-nlp --output report.json
+branddna analyze https://example.com --render-mode firecrawl --output report.json
 branddna validate data/reports/linear.json
 branddna summarize data/reports/linear.json
+branddna oss-stack
+```
+
+Enhanced open-source mode:
+
+```bash
+pip install -e .[dev,oss]
+python -m playwright install chromium
+branddna analyze https://example.com --render-mode auto --local-nlp
+```
+
+Firecrawl mode:
+
+```bash
+export FIRECRAWL_API_KEY="fc-your-key"
+branddna analyze https://example.com --render-mode firecrawl --output report.json --markdown report.md
 ```
 
 ## Report Shape
@@ -55,11 +73,16 @@ Core sections:
 
 - `brand`: identity and source metadata
 - `visualIdentity`: colors, typography, spacing, components, framework hints
+- `visualIdentity.logo`: logo URL when an adapter can detect it
 - `interactionDesign`: hover/focus/motion patterns
 - `brandVoice`: tone, persona, themes, reading style
 - `contentStrategy`: headings, CTAs, social proof, IA summary
+- `contentStrategy.freshness`: latest blog/news date and source URL when detectable
+- `contentStrategy.linkProfile`: total, internal, external, contact, and content link counts
+- `contentStrategy.snippets`: short evidence snippets for headings, CTAs, and dates
 - `positioning`: audience, value proposition, Golden Circle, strategic posture
-- `perceptionMetrics`: heuristic visual complexity, text density, interaction density
+- `brand.legal`: copyright year and evidence
+- `perceptionMetrics`: heuristic visual complexity, text density, instruction density, interaction density
 - `coherenceScore`: measurable advantage/detriment judgments
 
 The schema intentionally carries evidence-friendly fields inspired by adjacent tools and research:
@@ -76,7 +99,7 @@ URL
  |
  v
 CLI analyzer
- |-- fetch page HTML with stdlib urllib
+ |-- fetch page HTML with stdlib urllib or optional Playwright
  |-- extract metadata, text, headings, CTAs, inline styles
  |-- infer visual tokens and brand voice heuristically
  |-- score coherence and contradictions
@@ -87,11 +110,15 @@ Brand DNA Report JSON + Markdown
 Catalog app reads reports from data/reports
 ```
 
-Planned adapters:
+Open-source adapters:
 
-- Firecrawl: robust scrape, branding format, JS-heavy sites
-- dembrandt: production visual-token extraction and motion capture
-- Claude/GPT: structured brand strategy and positioning analysis
+- Firecrawl: optional hosted scrape/branding adapter when `FIRECRAWL_API_KEY` is configured
+- Playwright: local JS rendering, computed DOM access, screenshots
+- Crawlee/Trafilatura: future crawling, sitemaps, metadata, article extraction
+- dembrandt-derived extractors: production visual-token extraction and motion capture
+- textstat/VADER/Ollama: local open-source NLP enrichment
+
+See `docs/open-source-stack.md` for the full proprietary-to-open-source substitution log.
 
 ## PDCA Cycle 1
 
@@ -129,13 +156,13 @@ python -m branddna.cli validate data/reports/linear.json
 
 ### Act
 
-If the baseline works, standardize it as the v1 contract. Next cycles should replace heuristic extractors with Firecrawl/dembrandt adapters and add AI-powered strategy analysis.
+If the baseline works, standardize it as the v1 contract. Next cycles should replace heuristic extractors with Playwright/dembrandt-derived adapters and local open-source NLP/CV modules.
 
 ## Roadmap
 
-1. Integrate Firecrawl scrape and branding output.
-2. Integrate dembrandt for visual tokens and interaction states.
-3. Add AI strategy analyzer with structured outputs.
+1. Expand Playwright rendering into computed-style extraction.
+2. Integrate dembrandt-derived visual tokens and interaction states.
+3. Add optional Ollama strategy analyzer with structured outputs.
 4. Add multi-site comparison and similarity search.
 5. Add scheduled monitoring and diff reports.
 

@@ -14,6 +14,12 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+oss = [
+  "playwright>=1.49",
+  "trafilatura>=1.8",
+  "textstat>=0.7",
+  "vaderSentiment>=3.3",
+]
 
 [project.scripts]
 branddna = "branddna.cli:main"

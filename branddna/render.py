@@ -9,14 +9,25 @@ def render_markdown(report: dict) -> str:
     brand = report["brand"]
     colors = report["visualIdentity"]["colors"]
     score = report["coherenceScore"]
+    content = report["contentStrategy"]
+    metrics = report["perceptionMetrics"]
     ctas = report["contentStrategy"].get("ctaPatterns", [])
     contradictions = score.get("contradictions", [])
+    legal = brand.get("legal", {})
+    freshness = content.get("freshness", {})
+    source = report.get("source", {})
+    logo = report.get("visualIdentity", {}).get("logo", {})
 
     lines = [
         f"# Brand DNA Report: {brand['name']}",
         "",
         f"Source: `{brand['sourceUrl']}`",
         f"Generated: `{report['generatedAt']}`",
+        f"Source adapter: {source.get('adapter', 'unknown')}",
+        f"Markdown available: {source.get('hasMarkdown', False)}",
+        f"Branding enrichment: {source.get('hasBranding', False)}",
+        f"Copyright year: {legal.get('copyrightYear') or 'Not detected'}",
+        f"Latest blog date: {freshness.get('latestBlogPostPublishedDate') or 'Not detected'}",
         "",
         "## Positioning",
         "",
@@ -34,7 +45,17 @@ def render_markdown(report: dict) -> str:
         "",
         f"- Primary color: {colors.get('primary')}",
         f"- Palette: {', '.join(colors.get('palette', [])) or 'Not detected'}",
+        f"- Firecrawl palette: {', '.join(colors.get('firecrawlPalette', [])) or 'Not detected'}",
+        f"- Logo: {logo.get('url') or 'Not detected'}",
         f"- Fonts: {', '.join(report['visualIdentity']['typography'].get('families', [])) or 'Not detected'}",
+        "",
+        "## Content & Density",
+        "",
+        f"- Visual complexity: {metrics.get('visualComplexity')}/100",
+        f"- Text density: {metrics.get('textDensity')}/100",
+        f"- Instruction density: {metrics.get('instructionDensity', 0)}/100",
+        f"- Links: {content.get('linkProfile', {}).get('total', content.get('linkCount', 0))}",
+        f"- Social proof: {', '.join(content.get('socialProofSignals', [])) or 'Not detected'}",
         "",
         "## CTAs",
         "",

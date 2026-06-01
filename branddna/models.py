@@ -32,6 +32,20 @@ class AnalysisOptions:
 
     timeout_seconds: int = 20
     max_text_chars: int = 12000
+    render_mode: str = "static"
+    local_nlp: bool = False
+
+
+@dataclass(slots=True)
+class FetchResult:
+    """Normalized output from any fetch adapter."""
+
+    html: str
+    markdown: str = ""
+    metadata: JsonDict = field(default_factory=dict)
+    links: list[str] = field(default_factory=list)
+    branding: JsonDict = field(default_factory=dict)
+    adapter: str = "static"
 
 
 Report = JsonDict
